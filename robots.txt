@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mhmdbrz82-dot.github.io/portfolio/sitemap.xml
