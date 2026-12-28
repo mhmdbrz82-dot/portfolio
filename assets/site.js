@@ -4,7 +4,7 @@ const known=s=>typeof s==='string'&&Object.hasOwn(F,s)&&!!F[s].p
 const store={get(){try{const a=JSON.parse(localStorage.getItem('brz-picks')||'[]');return Array.isArray(a)?a.filter(known).slice(-12):[]}catch{return[]}},set(a){try{localStorage.setItem('brz-picks',JSON.stringify(a))}catch{}}}
 
 // a loop lives only while it is the one being looked at; the still picture stays until real frames arrive
-const conn=navigator.connection,thin=still||!!conn&&(conn.saveData||/2g|3g/.test(conn.effectiveType||''))
+const conn=navigator.connection,thin=still||!!conn&&(conn.saveData||/2g/.test(conn.effectiveType||''))
 const wake=(box,src)=>{const v=document.createElement('video');v.muted=v.defaultMuted=v.loop=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.disablePictureInPicture=true;v.preload='auto';v.setAttribute('aria-hidden','true');v.tabIndex=-1;v.addEventListener('playing',()=>requestAnimationFrame(()=>v.classList.add('on')),{once:true});v.src=src;box.append(v);v.play().catch(()=>{});return v}
 const sleep=v=>{if(!v)return;v.pause();v.removeAttribute('src');v.load();v.remove()}
 
