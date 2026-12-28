@@ -266,7 +266,7 @@ const words=()=>{if(here!==was){was=here;for(const a of route){const on=a.datase
 resize()
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(canvas.clientWidth!==W||Math.abs(canvas.clientHeight-H)>120||!phone)resize();else measure()},120)});addEventListener('load',measure);document.fonts?.ready.then(()=>{arrange();measure()})
 document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0;panels.forEach(p=>p.vid?.pause())}else if(!raf){last=performance.now();panels.forEach(p=>p.vid?.play().catch(()=>{}));raf=requestAnimationFrame(frame)}})
-canvas.addEventListener('webglcontextlost',()=>{cancelAnimationFrame(raf);document.documentElement.classList.remove('deep')})
+canvas.addEventListener('webglcontextlost',()=>{cancelAnimationFrame(raf);dispatchEvent(new Event('flat'))})
 addEventListener('pagehide',()=>panels.forEach(p=>p.stop()))
 raf=requestAnimationFrame(frame)
 return{jump,stats:()=>({ratio,here,playing:panels.filter(p=>p.ready).length,calls:gl.info.render.calls,sm})}
